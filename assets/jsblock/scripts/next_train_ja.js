@@ -23,13 +23,13 @@ const BAR_COLOR_FROM = "route";
 const PLATFORM_COLOR_FROM = "route";
 
 const SERVICE_OVERRIDE = [
-    { name: ["快特", "快速特急", "Rapid Limited Express", "Rapid Ltd. Exp."], color: "166638", order: 12, "zh": "快特", "en": "Rapid Ltd. Exp." },
-    { name: ["通勤特急", "通勤特別急行", "Commuter Limited Express", "Com. Ltd. Exp."], color: "E67E22", order: 11, "zh": "通特", "en": "Com. Ltd. Exp." },
+    { name: ["快特", "快速特急", "Rapid Limited Express", "Rapid Ltd. Exp."], color: "166638", order: 12, "zh": "快特", "en": "Limited Express" },
+    { name: ["通勤特急", "通勤特別急行", "Commuter Limited Express", "Com. Ltd. Exp."], color: "E67E22", order: 11, "zh": "通特", "en": "Com-Ltd. Express" },
     { name: ["特急", "特別急行", "Limited Express", "Ltd. Exp."], color: "D32F2F", order: 10, "zh": "特急", "en": "Limited Express" },
     { name: ["快速急行", "快急", "Rapid Express", "Rapid Exp."], color: "E67E22", order: 9, "zh": "快急", "en": "Rapid Express"},
     { name: ["準急", "准急", "Semi Express"], color: "27AE60", order: 6, "zh": "準急", "en": "Semi Express"},
-    { name: ["通特快", "通勤特別快速", "通勤特别快速", "Commuter Special Rapid", "Com.Spec. Rapid", "Com. Spec. Rapid"], color: "453EA5", order: 5, "zh": "通特快", "en": "Com. Spec. Rapid"},
-    { name: ["特快", "特別快速", "特别快速", "Special Rapid", "Spec. Rapid", "Spec.Rapid"], color: "453EA5", order: 4, "zh": "特快", "en": "Special Rapid"},
+    { name: ["通勤特別快速", "Commuter Special Rapid", "Com.Spec. Rapid"], color: "453EA5", order: 5, "zh": "通特", "en": "Com-Spec.Rapid"},
+    { name: ["特別快速", "特快", "Special Rapid", "Spec. Rapid"], color: "453EA5", order: 4, "zh": "特快", "en": "Special Rapid"},
     { name: ["通勤快速", "通快", "Commuter Rapid", "Com. Rapid"], color: "215DB3", order: 3, "zh": "通快", "en": "Com. Rapid"},
     { name: ["通勤急行", "通急", "Commuter Express", "Com. Exp."], color: "166638", order: 8, "zh": "通急", "en": "Com. Express"},
     { name: ["急行", "Ex.press", "Express", "Exp."], color: "166638", order: 7, "zh": "急行", "en": "Express"},

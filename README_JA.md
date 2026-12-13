@@ -140,15 +140,15 @@ MINUTES=5 TIME=ARR SECS=1 ANYCOLOR=0
 
 | 種別 | 日本語 | English | バッジ色 | 推奨される路線番号 | マッチするキーワード | `order` |
 | --- | --- | --- | --- | --- | --- | --- |
-| 快特 | 快特 | Rapid Ltd. Exp. | `#166638` 深緑 | `快特\|Rapid Ltd. Exp.` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
-| 通特 | 通特 | Com. Ltd. Exp. | `#E67E22` 橙 | `通特\|Com. Ltd. Exp.` | `通勤特急` `通勤特別急行` `Commuter Limited Express` `Com. Ltd. Exp.` | 11 |
+| 快特 | 快特 | Limited Express | `#166638` 深緑 | `快特\|Limited Express` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
+| 通特 | 通特 | Com-Ltd. Express | `#E67E22` 橙 | `通特\|Com-Ltd. Express` | `通勤特急` `通勤特別急行` `Commuter Limited Express` `Com. Ltd. Exp.` | 11 |
 | 特急 | 特急 | Limited Express | `#D32F2F` 赤 | `特急\|Limited Express` | `特急` `特別急行` `Limited Express` `Ltd. Exp.` | 10 |
 | 快急 | 快急 | Rapid Express | `#E67E22` 橙 | `快急\|Rapid Express` | `快速急行` `快急` `Rapid Express` `Rapid Exp.` | 9 |
 | 通急 | 通急 | Com. Express | `#166638` 深緑 | `通急\|Com. Express` | `通勤急行` `通急` `Commuter Express` `Com. Exp.` | 8 |
 | 急行 | 急行 | Express | `#166638` 深緑 | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
 | 準急 | 準急 | Semi Express | `#27AE60` 緑 | `準急\|Semi Express` | `準急` `准急` `Semi Express` | 6 |
-| 通特快 | 通特快 | Com. Spec. Rapid | `#453EA5` 紫 | `通特快\|Com. Spec. Rapid` | `通特快` `通勤特別快速` `通勤特别快速` `Commuter Special Rapid` … | 5 |
-| 特快 | 特快 | Special Rapid | `#453EA5` 紫 | `特快\|Special Rapid` | `特快` `特別快速` `特别快速` `Special Rapid` … | 4 |
+| 通特 | 通特 | Com-Spec.Rapid | `#453EA5` 紫 | `通特\|Com-Spec.Rapid` | `通勤特別快速` `Commuter Special Rapid` `Com.Spec. Rapid` | 5 |
+| 特快 | 特快 | Special Rapid | `#453EA5` 紫 | `特快\|Special Rapid` | `特別快速` `特快` `Special Rapid` `Spec. Rapid` | 4 |
 | 通快 | 通快 | Com. Rapid | `#215DB3` 青 | `通快\|Com. Rapid` | `通勤快速` `通快` `Commuter Rapid` `Com. Rapid` | 3 |
 | 快速 | 快速 | Rapid | `#215DB3` 青 | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
 | 各停 | 各停 | Local | `#3C3C3C` 灰 | `各停\|Local` | `各停` `各駅停車` `普通` `Local` | 1 |
