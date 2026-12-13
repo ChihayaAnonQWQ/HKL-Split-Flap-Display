@@ -42,7 +42,7 @@ const carAreaWidth = 12;
 const SERVICE_OVERRIDE = [
     { name: ["快特", "快速特急", "Rapid Limited Express", "Rapid Ltd. Exp."], color: "166638", order: 12, "zh": "快特", "en": "Rapid Ltd. Exp." },
     { name: ["通勤特急", "通勤特別急行", "通勤特别急行", "Commuter Limited Express", "Com. Ltd. Exp."], color: "E67E22", order: 11, "zh": "通特", "en": "Com. Ltd. Exp." },
-    { name: ["通特快", "通勤特別快速", "通勤特别快速", "Commuter Special Rapid", "Com.Spec. Rapid", "Com. Spec. Rapid"], color: "453EA5", order: 5, "zh": "通特快", "en": "Com. Spec. Rapid" },
+    { name: ["通特快", "通勤特別快速", "通勤特别快速", "Commuter Special Rapid", "Com.Spec. Rapid", "Com. Spec. Rapid"], color: "453EA5", order: 5, "zh": "通特", "en": "Com. Spec. Rapid" },
     { name: ["快急", "快速急行", "Rapid Express", "Rapid Exp."], color: "E67E22", order: 9, "zh": "快急", "en": "Rapid Express" },
     { name: ["通急", "通勤急行", "Commuter Express", "Com. Exp."], color: "166638", order: 8, "zh": "通急", "en": "Com. Express" },
     { name: ["特急", "特別急行", "特别急行", "Limited Express", "Ltd. Exp."], color: "D32F2F", order: 10, "zh": "特急", "en": "Limited Express" },

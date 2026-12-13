@@ -136,7 +136,7 @@ MINUTES=5 TIME=ARR SECS=1 ANYCOLOR=0
 | 通急 | 通急 | Com. Express | `#166638` 深绿 | `通急\|Com. Express` | `通急` `通勤急行` `Commuter Express` `Com. Exp.` | 8 |
 | 急行 | 急行 | Express | `#166638` 深绿 | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
 | 準急 | 準急 | Semi Express | `#27AE60` 绿 | `準急\|Semi Express` | `準急` `准急` `Semi Exp.` `Semi-Exp.` … | 6 |
-| 通特快 | 通特快 | Com. Spec. Rapid | `#453EA5` 紫 | `通特快\|Com. Spec. Rapid` | `通特快` `通勤特別快速` `通勤特别快速` `Commuter Special Rapid` … | 5 |
+| 通特 | 通特 | Com. Spec. Rapid | `#453EA5` 紫 | `通特\|Com. Spec. Rapid` | `通特快` `通勤特別快速` `通勤特别快速` `Commuter Special Rapid` … | 5 |
 | 特快 | 特快 | Special Rapid | `#453EA5` 紫 | `特快\|Special Rapid` | `特快` `特別快速` `特别快速` `Special Rapid` … | 4 |
 | 通快 | 通快 | Com. Rapid | `#215DB3` 蓝 | `通快\|Com. Rapid` | `通快` `通勤快速` `Commuter Rapid` `Com.Rapid` … | 3 |
 | 快速 | 快速 | Rapid | `#215DB3` 蓝 | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
