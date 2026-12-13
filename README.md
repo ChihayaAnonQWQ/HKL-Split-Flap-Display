@@ -100,6 +100,7 @@ The reference is a split-flap display, so this pack reproduces its visual traits
 - **Flip animation** — when the content changes, the top flap falls while the
   bottom half **stays put**, exactly like a real split-flap unit
 - **Flip sound** — a "clack" on each flip, positionally attenuated and globally rate-limited
+- **All rows flip together** — with several trains counting seconds, every row flips in the **same frame** (`FLIP_ROWS_SYNC`)
 
 ---
 
@@ -409,6 +410,9 @@ Every change went through these layers:
 | Boundaries | no arrivals, no route data, LCD 133×72, PIDS 1A 90×46, single train, 40×20 small, 272×152 large |
 | Behaviour | service-type parsing, line caching, flip direction, current-station marker, flip sound, multi-line picker |
 | Rendering | frame-by-frame simulation rendering, error screens forbidden |
+| Service tables | item count, default and keyword hits for both HKL (7) and 3818 (12) |
+| Car toggle | three combinations per build (default / `CARS=1` / `CARS=0`), rendered and compared |
+| Row sync | three trains at 59 / 50 / 40 s sampled frame by frame, confirming they step together |
 
 Dynamic behaviour such as the flip animation and the terminus light is
 **verified pixel by pixel**, not eyeballed:
