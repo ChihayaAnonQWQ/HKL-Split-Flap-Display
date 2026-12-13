@@ -332,8 +332,8 @@ Set the `en` value to an empty string `""` to show Chinese (or Japanese) only.
 
 ```
 HKL-Split-Flap-Display/
-├── pack.mcmeta                          # pack declaration (1.0.5)
-├── pack.png                             # pack icon, "1.0.5 CN/JA" stamped
+├── pack.mcmeta                          # pack declaration (1.0.6)
+├── pack.png                             # pack icon, "1.0.6 CN/JA" stamped
 ├── preview.png
 ├── LICENSE                              # MIT
 ├── NOTICE.md                            # third-party attribution

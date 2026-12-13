@@ -331,8 +331,8 @@ const LABELS = {
 
 ```
 HKL-Split-Flap-Display/
-├── pack.mcmeta                          # パック宣言（1.0.5）
-├── pack.png                             # パックアイコン、下部に 1.0.5 CN/JA
+├── pack.mcmeta                          # パック宣言（1.0.6）
+├── pack.png                             # パックアイコン、下部に 1.0.6 CN/JA
 ├── preview.png
 ├── LICENSE                              # MIT
 ├── NOTICE.md                            # 第三者帰属表示
