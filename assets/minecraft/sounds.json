@@ -1,0 +1,6 @@
+{
+    "njr.split_flap": {
+    "category": "master",
+    "sounds": ["sc3818/split_flap_pre"]
+    }
+}

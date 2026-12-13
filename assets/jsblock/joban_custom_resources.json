@@ -1,11 +1,25 @@
 {
   "pids_images": [
     {
-      "id": "next_train",
-      "name": "HKL Split-Flap Display",
-      "thumbnail": "jsblock:textures/pids/next_train/thumbnail.png",
+      "id": "next_train_cn",
+      "name": "HKL Split-Flap Display Chinese Version",
+      "thumbnail": "jsblock:textures/pids/next_train_cn/thumbnail.png",
       "scriptFiles": [
-        "jsblock:scripts/next_train.js"
+        "jsblock:scripts/next_train_cn.js"
+      ],
+      "scriptTexts": [
+        "print('[HKL] Chinese Version loaded');"
+      ]
+    },
+    {
+      "id": "next_train_ja",
+      "name": "HKL Split-Flap Display Japanese Version",
+      "thumbnail": "jsblock:textures/pids/next_train_ja/thumbnail.png",
+      "scriptFiles": [
+        "jsblock:scripts/next_train_ja.js"
+      ],
+      "scriptTexts": [
+        "print('[HKL] Japanese Version loaded');"
       ]
     }
   ]
