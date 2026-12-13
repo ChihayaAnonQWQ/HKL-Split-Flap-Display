@@ -79,7 +79,7 @@ MTR 与 Joban Client Mod 均为其各自作者的作品，本项目与它们没�
 | **标题** | 下班車 Next Train / 先発 Next Train |
 | **種別 Type** | 车种徽章（中英双字），按车种配色 |
 | **目的地 Destination** | 终点站名（中英双语），取自 MTR 路线数据 |
-| **车厢数** | 中文版 `4节`、日文版 `4両`，来自 `arrival.carCount()` |
+| **车厢数** | 中文版 `4节`、日文版 `4両`，来自 `arrival.carCount()`。**中文版默认不显示**（`CARS=1` 可开）|
 | **月台 Plat.** | 月台号圆圈，用 MTR 路线颜色着色 |
 | **開出 Dep. Time** | 门槛内显示倒计时 `N 分鐘`，超过门槛显示现实时刻 `xx:xx` |
 | **停靠站 Stopping at** | 整条线路图：灰点＝不停靠、亮白＝停靠、终点站呼吸灯、当前站大圆点 |
@@ -106,11 +106,12 @@ MTR 与 Joban Client Mod 均为其各自作者的作品，本项目与它们没�
 | `TIME=ARR` | 时间基准用**到达时间**，栏目标题会变成 **到達 Arr. Time** | `TIME=ARR` |
 | `SECS=1` | 剩余 **59 秒及以下**时读秒，格式与分钟一致（`59 秒 / sec`），不再显示 `0 分鐘`；60 秒仍显示 `1 分鐘`（默认关闭）| `SECS=1` |
 | `ANYCOLOR=0` | 底图**只认同色**，不跨色借用（默认 `1` 允许借用） | `ANYCOLOR=0` |
+| `CARS=1` | 显示车厢数（`4节` / `4両`）。**中文版默认关闭**（原版 PIDS 没有这一块），日文版默认开启 | `CARS=1` |
 
 多个参数用空格或逗号分隔：
 
 ```
-MINUTES=5 TIME=ARR SECS=1 ANYCOLOR=0
+MINUTES=5 TIME=ARR SECS=1 ANYCOLOR=0 CARS=1
 ```
 
 不写就用脚本顶部的默认值（`COUNTDOWN_WITHIN_MINUTES = 3`、`TIME_SOURCE = "departure"`）。
@@ -310,8 +311,8 @@ const LABELS = {
 
 ```
 HKL-Split-Flap-Display/
-├── pack.mcmeta                          # 资源包声明（1.0.6）
-├── pack.png                             # 资源包图标，底部印有 1.0.6 CN/JA
+├── pack.mcmeta                          # 资源包声明（1.0.7）
+├── pack.png                             # 资源包图标，底部印有 1.0.7 CN/JA
 ├── preview.png
 ├── LICENSE                              # MIT
 ├── NOTICE.md                            # 第三方作品说明

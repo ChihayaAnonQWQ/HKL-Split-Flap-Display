@@ -85,7 +85,7 @@ Only **JCM's PIDS blocks** are supported:
 | **Title** | 下班車 Next Train / 先発 Next Train |
 | **種別 Type** | Service-type badge (Chinese + English), colour-coded per service |
 | **目的地 Destination** | Terminus name (bilingual), taken from MTR route data |
-| **Car count** | `4节` on the Chinese build, `4両` on the Japanese build, from `arrival.carCount()` |
+| **Car count** | `4节` on the Chinese build, `4両` on the Japanese build, from `arrival.carCount()`. **Hidden by default on the Chinese build** (`CARS=1` to show) |
 | **月台 Plat.** | Platform-number circle, tinted with the MTR route colour |
 | **開出 Dep. Time** | Countdown `N 分鐘` within the threshold, real-world clock `xx:xx` beyond it |
 | **停靠站 Stopping at** | Full line diagram: grey dot = not served, lit white = served, breathing light on the terminus, large dot on the current station |
@@ -114,11 +114,12 @@ Write parameters into the PIDS block's **Custom Message**:
 | `TIME=ARR` | Base the time on the **arrival** time; the column header switches to **到達 Arr. Time** | `TIME=ARR` |
 | `SECS=1` | Count **seconds** from 59 s down, formatted like the minutes (`59 秒 / sec`) instead of showing `0 分鐘`; 60 s still reads `1 分鐘` (off by default) | `SECS=1` |
 | `ANYCOLOR=0` | Require the route map's base route to **match the colour** (default `1` allows borrowing) | `ANYCOLOR=0` |
+| `CARS=1` | Show the car count (`4节` / `4両`). **Off by default on the Chinese build** — the original PIDS has no such block — and on by default on the Japanese one | `CARS=1` |
 
 Separate several parameters with spaces or commas:
 
 ```
-MINUTES=5 TIME=ARR SECS=1 ANYCOLOR=0
+MINUTES=5 TIME=ARR SECS=1 ANYCOLOR=0 CARS=1
 ```
 
 Leave it empty to use the defaults at the top of the script
@@ -332,8 +333,8 @@ Set the `en` value to an empty string `""` to show Chinese (or Japanese) only.
 
 ```
 HKL-Split-Flap-Display/
-├── pack.mcmeta                          # pack declaration (1.0.6)
-├── pack.png                             # pack icon, "1.0.6 CN/JA" stamped
+├── pack.mcmeta                          # pack declaration (1.0.7)
+├── pack.png                             # pack icon, "1.0.7 CN/JA" stamped
 ├── preview.png
 ├── LICENSE                              # MIT
 ├── NOTICE.md                            # third-party attribution

@@ -22,6 +22,12 @@ const C_PLAT_FG = [0xFF, 0xFF, 0xFF];
 const BAR_COLOR_FROM = "route";
 const PLATFORM_COLOR_FROM = "route";
 
+const carAreaWidth = 12;
+
+/* 是否显示车厢数。日文版默认开启（保持原设计），
+   中文版默认关闭。可用 CARS=1 / CARS=0 在 PIDS 自定信息里覆盖。 */
+const SHOW_CAR_COUNT = true;
+
 const SERVICE_OVERRIDE = [
     { name: ["快特", "快速特急", "Rapid Limited Express", "Rapid Ltd. Exp."], color: "166638", order: 12, "zh": "快特", "en": "Limited Express" },
     { name: ["通勤特急", "通勤特別急行", "Commuter Limited Express", "Com. Ltd. Exp."], color: "E67E22", order: 11, "zh": "通特", "en": "Com-Ltd. Express" },
@@ -1491,7 +1497,9 @@ function drawRow(g, state, arrival, rowTop, rowH, big) {
     var bw = badgeWidthFor(g, state, svc);
 
     // 両数表示領域
-    var carAreaW = 12;
+    var showCars = (state != null && state.rt != null && state.rt.showCars != null)
+        ? state.rt.showCars : SHOW_CAR_COUNT;
+    var carAreaW = showCars ? carAreaWidth : 0;
     var destX = L.padL + bw + L.badgeGap;
     var destW = L.destRight - destX - carAreaW;
 
@@ -1513,20 +1521,22 @@ function drawRow(g, state, arrival, rowTop, rowH, big) {
         cellFrame(g, destX, rowTop + 0.35, destX + destW, rowTop + rowH - 0.35);
     }
 
-    // 両数枠
-    g.setColor(col(C_PANEL));
-    fRound(g, carX0, rowTop + 0.35, carX1, rowTop + rowH - 0.35, L.destRadius);
-    cellFrame(g, carX0, rowTop + 0.35, carX1, rowTop + rowH - 0.35);
+    // 両数枠（CARS=0 のときは描画しない。幅は行先に戻している）
+    if (showCars) {
+        g.setColor(col(C_PANEL));
+        fRound(g, carX0, rowTop + 0.35, carX1, rowTop + rowH - 0.35, L.destRadius);
+        cellFrame(g, carX0, rowTop + 0.35, carX1, rowTop + rowH - 0.35);
 
-    addSeam(state, carX0, carX1, cy);
+        addSeam(state, carX0, carX1, cy);
 
-    var carRegion = {x0: carX0, x1: carX1, y0: rowTop, y1: rowTop + rowH};
+        var carRegion = {x0: carX0, x1: carX1, y0: rowTop, y1: rowTop + rowH};
 
-    var carCount = arrival.carCount();
-    flipCell(g, state, rowId + "c", carRegion, String(carCount), carCount, 
-    function (v) {
+        var carCount = arrival.carCount();
+        flipCell(g, state, rowId + "c", carRegion, String(carCount), carCount,
+        function (v) {
         drawMixedCentered(g, v + "両", "", (carX0 + carX1) / 2, cy + 1, F.col, F.colCjk, C_WHITE, C_WHITE, 0);
-    });
+        });
+    }
 
     // 行先文字
     // 行先文字
@@ -1612,7 +1622,8 @@ function drawRow(g, state, arrival, rowTop, rowH, big) {
 function readRuntimeParams(pids) {
     var rt = { countdownMin: COUNTDOWN_WITHIN_MINUTES, timeSource: TIME_SOURCE,
                secondsBelowMinute: TIME_SECONDS_BELOW_MINUTE,
-               anyColor: LINE_FALLBACK_ANY_COLOR };
+               anyColor: LINE_FALLBACK_ANY_COLOR,
+               showCars: SHOW_CAR_COUNT };
     if (pids == null) return rt;
 
     var raw = "";
@@ -1641,6 +1652,10 @@ function readRuntimeParams(pids) {
             var sv = val.toUpperCase();
             if (sv === "1" || sv === "ON" || sv === "TRUE" || sv === "YES") rt.secondsBelowMinute = true;
             else if (sv === "0" || sv === "OFF" || sv === "FALSE" || sv === "NO") rt.secondsBelowMinute = false;
+        } else if (key === "CARS" || key === "CAR") {
+            var cv = val.toUpperCase();
+            if (cv === "1" || cv === "ON" || cv === "TRUE" || cv === "YES") rt.showCars = true;
+            else if (cv === "0" || cv === "OFF" || cv === "FALSE" || cv === "NO") rt.showCars = false;
         } else if (key === "ANYCOLOR" || key === "ANY" || key === "ANYC") {
             var av = val.toUpperCase();
             if (av === "1" || av === "ON" || av === "TRUE" || av === "YES") rt.anyColor = true;
