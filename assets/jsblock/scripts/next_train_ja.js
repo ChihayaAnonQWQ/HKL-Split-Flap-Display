@@ -22,9 +22,7 @@ const C_PLAT_FG = [0xFF, 0xFF, 0xFF];
 const BAR_COLOR_FROM = "route";
 const PLATFORM_COLOR_FROM = "route";
 
-const carAreaWidth = 0;
-
-/*const SERVICE_OVERRIDE = [ //advanced, not in use
+const SERVICE_OVERRIDE = [
     { name: ["快特", "快速特急", "Rapid Limited Express", "Rapid Ltd. Exp."], color: "166638", order: 12, "zh": "快特", "en": "Limited Express" },
     { name: ["通勤特急", "通勤特別急行", "Commuter Limited Express", "Com. Ltd. Exp."], color: "E67E22", order: 11, "zh": "通特", "en": "Com-Ltd. Express" },
     { name: ["特急", "特別急行", "Limited Express", "Ltd. Exp."], color: "D32F2F", order: 10, "zh": "特急", "en": "Limited Express" },
@@ -37,16 +35,6 @@ const carAreaWidth = 0;
     { name: ["急行", "Ex.press", "Express", "Exp."], color: "166638", order: 7, "zh": "急行", "en": "Express"},
     { name: ["快速", "Rapid Service", "Rapid"], color: "215DB3", order: 2, "zh": "快速", "en": "Rapid"},
     { name: ["各停", "各駅停車", "普通", "Local"], color: "3C3C3C", order: 1, "zh": "各停", "en": "Local"}
-];*/
-
-const SERVICE_OVERRIDE = [
-    { name: ["特急", "特別急行", "特别急行", "Ltd. Exp.", "Limited Exp.", "Limited Express"], color: "D32F2F", order: 7, "zh": "特急", "en": "Limited Express"},  
-    { name: ["準急", "准急", "Semi Exp.", "Semi-Exp.", "Semi Express"],                     color: "27AE60", order: 5, "zh": "準急", "en": "Semi Express" },  
-    { name: ["特快", "Special Rapid", "Spec. Rapid", "Spec.Rapid"],                         color: "453EA5", order: 4, "zh": "特快", "en": "Spec. Rapid" },  
-    { name: ["通快", "Com.Rapid", "Com Rapid", "Commuter Rapid"],                           color: "0E9E9E", order: 3, "zh": "通快", "en": "Com. Rapid" },  
-    { name: ["急行", "Ex.press", "Express", "Exp."],                                        color: "E67E22", order: 6, "zh": "急行", "en": "Express" },  
-    { name: ["快速", "Rapid Service", "Rapid"],                                             color: "215DB3", order: 2, "zh": "快速", "en": "Rapid" },  
-    { name: ["各停", "各站停车", "各站停車", "各站", "站站停", "每站停", "普通", "Local"],   color: "3C3C3C", order: 1, "zh": "各停", "en": "Local" }   
 ];
 
 const SERVICE_IGNORE_EXTRA = [
@@ -167,7 +155,7 @@ const TIME_SECONDS_BELOW_MINUTE = false;
 
 const TIME_SECONDS_STYLE = "clock";
 
-/*const LABELS = { //ja_jp, not in use
+const LABELS = {
     title:       { zh: "先発",      en: "Next Train" },
     type:        { zh: "種別",        en: "Type" },
     destination: { zh: "行先",      en: "Destination" },
@@ -177,18 +165,6 @@ const TIME_SECONDS_STYLE = "clock";
     secondTrain: { zh: "次発",      en: "Second train" },
     thirdTrain:  { zh: "次々発",      en: "Third train" },
     noService:   { zh: "運行データなし", en: "No train information" }
-};*/
-
-const LABELS = {
-    title:       { zh: "下班車",      en: "Next Train" },
-    type:        { zh: "種別",        en: "Type" },
-    destination: { zh: "目的地",      en: "Destination" },
-    platform:    { zh: "月台",        en: "Plat." },
-    depTime:     { zh: "開出",        en: "Dep. Time" },
-    stoppingAt:  { zh: "停靠站",      en: "Stopping at" },
-    secondTrain: { zh: "第二班",      en: "Second train" },
-    thirdTrain:  { zh: "第三班",      en: "Third train" },
-    noService:   { zh: "暫無列車資訊", en: "No train information" }
 };
 
 const F_CJK   = "Noto Sans CJK TC Medium";
@@ -282,8 +258,8 @@ function stateSignature(pids, state) {
         parts.push(a.routeName() + "\u0001" + a.routeNumber() + "\u0001" + a.destination()
             + "\u0001" + a.platformName() + "\u0001" + a.routeColor()
             + "\u0001" + (a.realtime() ? 1 : 0) + "\u0001" + tick
-            + "\u0001" + (pids.isRowHidden(i) ? 1 : 0) + "\u0001" + safeStr(pids.getCustomMessage(i)));
-            //+ "\u0001" + a.carCount();
+            + "\u0001" + (pids.isRowHidden(i) ? 1 : 0) + "\u0001" + safeStr(pids.getCustomMessage(i)))
+            + "\u0001" + a.carCount();
     }
 
     var line = pickLine(arr, state, pids);
@@ -1490,12 +1466,12 @@ function drawRow(g, state, arrival, rowTop, rowH, big) {
     var bw = badgeWidthFor(g, state, svc);
 
     // 両数表示領域
-    var carAreaW = carAreaWidth;
+    var carAreaW = 12;
     var destX = L.padL + bw + L.badgeGap;
     var destW = L.destRight - destX - carAreaW;
 
-    /*var carX0 = destX + destW;
-    var carX1 = L.destRight;*/
+    var carX0 = destX + destW;
+    var carX1 = L.destRight;
 
     // 種別枠
     var badgeRegion = { x0: L.padL, x1: L.padL + bw, y0: rowTop, y1: rowTop + rowH };
@@ -1512,8 +1488,8 @@ function drawRow(g, state, arrival, rowTop, rowH, big) {
         cellFrame(g, destX, rowTop + 0.35, destX + destW, rowTop + rowH - 0.35);
     }
 
-    // 両数枠(CE -> commentout)
-    /*g.setColor(col(C_PANEL));
+    // 両数枠
+    g.setColor(col(C_PANEL));
     fRound(g, carX0, rowTop + 0.35, carX1, rowTop + rowH - 0.35, L.destRadius);
     cellFrame(g, carX0, rowTop + 0.35, carX1, rowTop + rowH - 0.35);
 
@@ -1525,7 +1501,7 @@ function drawRow(g, state, arrival, rowTop, rowH, big) {
     flipCell(g, state, rowId + "c", carRegion, String(carCount), carCount, 
     function (v) {
         drawMixedCentered(g, v + "両", "", (carX0 + carX1) / 2, cy + 1, F.col, F.colCjk, C_WHITE, C_WHITE, 0);
-    });*/
+    });
 
     // 行先文字
     // 行先文字
@@ -1597,7 +1573,7 @@ function drawRow(g, state, arrival, rowTop, rowH, big) {
     var tw = timeContentWidth(g, state, tv, big);
 
     addSeam(state, L.timeRight - tw - L.timeCellPad, L.timeRight + L.timeCellPad, cy);
-}
+    }
 
 //region timeValue
 function timeValue(arrival) {
