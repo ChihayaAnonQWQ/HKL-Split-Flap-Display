@@ -311,8 +311,8 @@ const LABELS = {
 
 ```
 HKL-Split-Flap-Display/
-├── pack.mcmeta                          # 资源包声明（1.0.7）
-├── pack.png                             # 资源包图标，底部印有 1.0.7 CN/JA
+├── pack.mcmeta                          # 资源包声明（1.0.6）
+├── pack.png                             # 资源包图标，底部印有 1.0.6 CN/JA
 ├── preview.png
 ├── LICENSE                              # MIT
 ├── NOTICE.md                            # 第三方作品说明
