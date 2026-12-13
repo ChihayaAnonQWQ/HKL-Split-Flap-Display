@@ -28,7 +28,25 @@ const carAreaWidth = 12;
    中文版默认关闭。可用 CARS=1 / CARS=0 在 PIDS 自定信息里覆盖。 */
 const SHOW_CAR_COUNT = true;
 
-const SERVICE_OVERRIDE = [
+/* 车种表有两套，用 SVC=HKL / SVC=JA 在 PIDS 自定信息里切换。
+
+   SERVICE_TABLE_HKL  —— 本资源包中文版原本用的 7 项表
+                         （各停 / 快速 / 通快 / 特快 / 準急 / 急行 / 特急）
+   SERVICE_TABLE_3818 —— SC3818 的 12 项表，原样收录
+
+   默认值见下面的 SERVICE_TABLE_DEFAULT。 */
+
+const SERVICE_TABLE_HKL = [
+    { name: ["特急", "特別急行", "特别急行", "Ltd. Exp.", "Limited Exp.", "Limited Express"], color: "D32F2F", order: 7, "zh": "特急", "en": "Limited Express" },
+    { name: ["準急", "准急", "Semi Exp.", "Semi-Exp.", "Semi Express"],                     color: "27AE60", order: 5, "zh": "準急", "en": "Semi Express" },
+    { name: ["特快", "Special Rapid", "Spec. Rapid", "Spec.Rapid"],                         color: "453EA5", order: 4, "zh": "特快", "en": "Spec. Rapid" },
+    { name: ["通快", "Com.Rapid", "Com Rapid", "Commuter Rapid"],                           color: "0E9E9E", order: 3, "zh": "通快", "en": "Com. Rapid" },
+    { name: ["急行", "Ex.press", "Express", "Exp."],                                        color: "E67E22", order: 6, "zh": "急行", "en": "Express" },
+    { name: ["快速", "Rapid Service", "Rapid"],                                             color: "215DB3", order: 2, "zh": "快速", "en": "Rapid" },
+    { name: ["各停", "各站停车", "各站停車", "各站", "站站停", "每站停", "普通", "Local"],   color: "3C3C3C", order: 1, "zh": "各停", "en": "Local" }
+];
+
+const SERVICE_TABLE_3818 = [
     { name: ["快特", "快速特急", "Rapid Limited Express", "Rapid Ltd. Exp."], color: "166638", order: 12, "zh": "快特", "en": "Limited Express" },
     { name: ["通勤特急", "通勤特別急行", "Commuter Limited Express", "Com. Ltd. Exp."], color: "E67E22", order: 11, "zh": "通特", "en": "Com-Ltd. Express" },
     { name: ["特急", "特別急行", "Limited Express", "Ltd. Exp."], color: "D32F2F", order: 10, "zh": "特急", "en": "Limited Express" },
@@ -42,6 +60,14 @@ const SERVICE_OVERRIDE = [
     { name: ["快速", "Rapid Service", "Rapid"], color: "215DB3", order: 2, "zh": "快速", "en": "Rapid"},
     { name: ["各停", "各駅停車", "普通", "Local"], color: "3C3C3C", order: 1, "zh": "各停", "en": "Local"}
 ];
+
+const SERVICE_TABLE_DEFAULT = "3818";
+
+/* 取当前生效的车种表 */
+function serviceTable(rt) {
+    var t = (rt != null && rt.serviceTable) ? rt.serviceTable : SERVICE_TABLE_DEFAULT;
+    return t === "3818" ? SERVICE_TABLE_3818 : SERVICE_TABLE_HKL;
+}
 
 const SERVICE_IGNORE_EXTRA = [
     "上行", "下行", "上行方向", "下行方向",
@@ -382,7 +408,7 @@ function drawAll(g, state, pids) {
         addSeam(state, L.padL, tx, textCellCenter(L.titleBase, L.titleCjkSize, L.titleLatSize));
     }
 
-    var hdrSvc = a0 != null ? resolveService(a0) : null;
+    var hdrSvc = a0 != null ? resolveService(a0, state.rt) : null;
     var hdrDestX = L.padL + badgeWidthFor(g, state, hdrSvc) + L.badgeGap;
     var hdrTimeRight = L.timeRight + L.timeCellPad;
 
@@ -421,7 +447,7 @@ function drawAll(g, state, pids) {
         addSeam(state, L.padL, sx, textCellCenter(L.stopLblBase, L.colSize, L.colSize));
     }
     if (line != null && line.stations.length > 0) {
-        var barSvc = a0 != null ? resolveService(a0) : null;
+        var barSvc = a0 != null ? resolveService(a0, state.rt) : null;
         var barColor = pickColor(BAR_COLOR_FROM, a0, line, barSvc, C_BAR);
         drawRouteMap(g, state, line, barColor);
     }
@@ -1250,8 +1276,10 @@ function flipServiceCell(g, state, key, region, fp, value, arrival, rowTop, rowH
     function getOrderedServices() {
         var list = [];
 
-        for (var i = 0; i < SERVICE_OVERRIDE.length; i++) {
-            var rule = SERVICE_OVERRIDE[i];
+        var svcTableNow = serviceTable(state.rt);
+
+        for (var i = 0; i < svcTableNow.length; i++) {
+            var rule = svcTableNow[i];
             if (rule.order == null || rule.zh == null || rule.en == null) continue;
 
             list.push({
@@ -1491,7 +1519,7 @@ function drawRow(g, state, arrival, rowTop, rowH, big) {
     var cy = rowTop + rowH / 2;
     var rowId = (rowTop === L.row1Top) ? "r0" : (rowTop === L.row2Top ? "r1" : "r2");
 
-    var svc = resolveService(arrival);
+    var svc = resolveService(arrival, state.rt);
     svc.fill = svc.color != null ? new Color(svc.color) : intColor(arrival.routeColor(), C_BADGE);
 
     var bw = badgeWidthFor(g, state, svc);
@@ -1623,7 +1651,8 @@ function readRuntimeParams(pids) {
     var rt = { countdownMin: COUNTDOWN_WITHIN_MINUTES, timeSource: TIME_SOURCE,
                secondsBelowMinute: TIME_SECONDS_BELOW_MINUTE,
                anyColor: LINE_FALLBACK_ANY_COLOR,
-               showCars: SHOW_CAR_COUNT };
+               showCars: SHOW_CAR_COUNT,
+               serviceTable: SERVICE_TABLE_DEFAULT };
     if (pids == null) return rt;
 
     var raw = "";
@@ -1652,6 +1681,10 @@ function readRuntimeParams(pids) {
             var sv = val.toUpperCase();
             if (sv === "1" || sv === "ON" || sv === "TRUE" || sv === "YES") rt.secondsBelowMinute = true;
             else if (sv === "0" || sv === "OFF" || sv === "FALSE" || sv === "NO") rt.secondsBelowMinute = false;
+        } else if (key === "SVC" || key === "TABLE" || key === "SERVICES") {
+            var tv2 = val.toUpperCase();
+            if (tv2 === "HKL" || tv2 === "CN" || tv2 === "A") rt.serviceTable = "HKL";
+            else if (tv2 === "JA" || tv2 === "3818" || tv2 === "B") rt.serviceTable = "3818";
         } else if (key === "CARS" || key === "CAR") {
             var cv = val.toUpperCase();
             if (cv === "1" || cv === "ON" || cv === "TRUE" || cv === "YES") rt.showCars = true;
@@ -2657,7 +2690,7 @@ function parseHex(s) {
 }
 
 //region resolveService
-function resolveService(arrival) {
+function resolveService(arrival, rt) {
     var name = safeStr(arrival.routeName());
     var full = serviceLabelSource(arrival);
     var base = stripExtra(full);
@@ -2666,8 +2699,10 @@ function resolveService(arrival) {
     var num = safeStr(arrival.routeNumber()).replace(/\s/g, "");
     var haystack = name + "|" + safeStr(arrival.routeNumber());
 
-    for (var i = 0; i < SERVICE_OVERRIDE.length; i++) {
-        var rule = SERVICE_OVERRIDE[i];
+    var svcTable = serviceTable(rt);
+
+    for (var i = 0; i < svcTable.length; i++) {
+        var rule = svcTable[i];
         var hit = false;
 
         if (rule.number != null && String(rule.number) !== "" && String(rule.number) === num) {

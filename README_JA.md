@@ -116,6 +116,7 @@ PIDS ブロックの**カスタムメッセージ**にパラメータを書け�
 | `TIME=ARR` | **到着時刻**を基準にする。列見出しが **到着 Arr. Time** に変わります | `TIME=ARR` |
 | `SECS=1` | 残り **59 秒以下**で分と同じ書式の秒表示（`59 秒 / sec`）にする。`0 分` ではなくなる。60 秒は `1 分` のまま（既定は無効）| `SECS=1` |
 | `ANYCOLOR=0` | ベース路線を**同色のみ**に限定する（既定 `1` は跨色借用を許可） | `ANYCOLOR=0` |
+| `SVC=JA` | もう一方の種別テーブルに切り替える：`HKL`（本来の 7 種）/ `JA`（SC3818 の 12 種）| 中国語版 `HKL`、日本語版 `JA` |
 | `CARS=1` | 車両数（`4节` / `4両`）を表示。**中国語版は既定で非表示**（オリジナルの PIDS にこの枠がないため）、日本語版は既定で表示 | `CARS=1` |
 
 複数のパラメータは空白またはカンマで区切ります：
@@ -134,60 +135,43 @@ MINUTES=5 TIME=ARR SECS=1 ANYCOLOR=0 CARS=1
 
 ## 路線番号 / 種別の指定
 
-バッジの文字と色は、スクリプト冒頭の `SERVICE_OVERRIDE` テーブルから取得します
-（`assets/jsblock/scripts/next_train_ja.js` または `next_train_cn.js`）。
+スクリプトには**2 種類**の種別テーブルがあり、PIDS の**カスタムメッセージ**で `SVC` パラメータを使って切り替えます：
 
-### 日本語版 —— 12 種別
+| 版 | 既定のテーブル |
+| --- | --- |
+| 中国語版 | `HKL`（本来の 7 種）|
+| 日本語版 | `JA`（SC3818 の 12 種）|
 
-| 種別 | 日本語 | English | バッジ色 | 推奨される路線番号 | マッチするキーワード | `order` |
-| --- | --- | --- | --- | --- | --- | --- |
-| 快特 | 快特 | Limited Express | `#166638` 深緑 | `快特\|Limited Express` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
-| 通特 | 通特 | Com-Ltd. Express | `#E67E22` 橙 | `通特\|Com-Ltd. Express` | `通勤特急` `通勤特別急行` `Commuter Limited Express` `Com. Ltd. Exp.` | 11 |
-| 特急 | 特急 | Limited Express | `#D32F2F` 赤 | `特急\|Limited Express` | `特急` `特別急行` `Limited Express` `Ltd. Exp.` | 10 |
-| 快急 | 快急 | Rapid Express | `#E67E22` 橙 | `快急\|Rapid Express` | `快速急行` `快急` `Rapid Express` `Rapid Exp.` | 9 |
-| 通急 | 通急 | Com. Express | `#166638` 深緑 | `通急\|Com. Express` | `通勤急行` `通急` `Commuter Express` `Com. Exp.` | 8 |
-| 急行 | 急行 | Express | `#166638` 深緑 | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
-| 準急 | 準急 | Semi Express | `#27AE60` 緑 | `準急\|Semi Express` | `準急` `准急` `Semi Express` | 6 |
-| 通特 | 通特 | Com-Spec.Rapid | `#453EA5` 紫 | `通特\|Com-Spec.Rapid` | `通勤特別快速` `Commuter Special Rapid` `Com.Spec. Rapid` | 5 |
-| 特快 | 特快 | Special Rapid | `#453EA5` 紫 | `特快\|Special Rapid` | `特別快速` `特快` `Special Rapid` `Spec. Rapid` | 4 |
-| 通快 | 通快 | Com. Rapid | `#215DB3` 青 | `通快\|Com. Rapid` | `通勤快速` `通快` `Commuter Rapid` `Com. Rapid` | 3 |
-| 快速 | 快速 | Rapid | `#215DB3` 青 | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
-| 各停 | 各停 | Local | `#3C3C3C` 灰 | `各停\|Local` | `各停` `各駅停車` `普通` `Local` | 1 |
+`SVC=HKL` または `SVC=JA` を書くと入れ替わります。未記入なら上表の既定値です。
 
-各項目は日本語表記（`快速特急`、`通勤特急`、`特別急行`、`特別快速`、`通勤快速`、
-`各駅停車` …）にもマッチします。完全なキーワード一覧はスクリプトを参照してください。
+### テーブル A：HKL — 本来の 7 種
 
-### 中国語版 —— 12 種別
+| 種別 | English | バッジ色 | 推奨される路線番号 | マッチするキーワード | `order` |
+| --- | --- | --- | --- | --- | --- |
+| 特急 | Limited Express | `#D32F2F` 赤 | `特急\|Limited Express` | `特急` `特別急行` `特别急行` `Ltd. Exp.` … | 7 |
+| 急行 | Express | `#E67E22` 橙 | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 6 |
+| 準急 | Semi Express | `#27AE60` 緑 | `準急\|Semi Express` | `準急` `准急` `Semi Exp.` `Semi-Exp.` … | 5 |
+| 特快 | Spec. Rapid | `#453EA5` 紫 | `特快\|Spec. Rapid` | `特快` `Special Rapid` `Spec. Rapid` `Spec.Rapid` | 4 |
+| 通快 | Com. Rapid | `#0E9E9E` 青緑 | `通快\|Com. Rapid` | `通快` `Com.Rapid` `Com Rapid` `Commuter Rapid` | 3 |
+| 快速 | Rapid | `#215DB3` 青 | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
+| 各停 | Local | `#3C3C3C` 灰 | `各停\|Local` | `各停` `各站停车` `各站停車` `各站` … | 1 |
 
-| 種別 | 中国語 | English | バッジ色 | 推奨される路線番号 | マッチするキーワード | `order` |
-| --- | --- | --- | --- | --- | --- | --- |
-| 快特 | 快特 | Rapid Ltd. Exp. | `#166638` 深緑 | `快特\|Rapid Ltd. Exp.` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
-| 通特 | 通特 | Com. Ltd. Exp. | `#E67E22` 橙 | `通特\|Com. Ltd. Exp.` | `通勤特急` `通勤特別急行` `通勤特别急行` `Commuter Limited Express` … | 11 |
-| 特急 | 特急 | Limited Express | `#D32F2F` 赤 | `特急\|Limited Express` | `特急` `特別急行` `特别急行` `Limited Express` … | 10 |
-| 快急 | 快急 | Rapid Express | `#E67E22` 橙 | `快急\|Rapid Express` | `快急` `快速急行` `Rapid Express` `Rapid Exp.` | 9 |
-| 通急 | 通急 | Com. Express | `#166638` 深緑 | `通急\|Com. Express` | `通急` `通勤急行` `Commuter Express` `Com. Exp.` | 8 |
-| 急行 | 急行 | Express | `#166638` 深緑 | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
-| 準急 | 準急 | Semi Express | `#27AE60` 緑 | `準急\|Semi Express` | `準急` `准急` `Semi Exp.` `Semi-Exp.` … | 6 |
-| 通特 | 通特 | Com. Spec. Rapid | `#453EA5` 紫 | `通特\|Com. Spec. Rapid` | `通特快` `通勤特別快速` `通勤特别快速` `Commuter Special Rapid` … | 5 |
-| 特快 | 特快 | Special Rapid | `#453EA5` 紫 | `特快\|Special Rapid` | `特快` `特別快速` `特别快速` `Special Rapid` … | 4 |
-| 通快 | 通快 | Com. Rapid | `#215DB3` 青 | `通快\|Com. Rapid` | `通快` `通勤快速` `Commuter Rapid` `Com.Rapid` … | 3 |
-| 快速 | 快速 | Rapid | `#215DB3` 青 | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
-| 各停 | 各停 | Local | `#3C3C3C` 灰 | `各停\|Local` | `各停` `各站停车` `各站停車` `各站` … | 1 |
+### テーブル B：JA — SC3818 の 12 種
 
-### Route の **NUMBER** に入力
-
-**種別は MTR の「路線番号（Route Number）」からのみ読み取ります。**
-上表の値は**路線番号**の欄に入れてください。路線**名**に何を書いても影響しません
-（`test`、空欄、何でも可）。
-
-- 路線番号が**空**の場合は路線名にフォールバックするので、バッジが空になることはありません
-- `||` 以降の注記も番号内で使えます → `花越線|Hana-Koshi Line||特急|Spec. Rapid`
-- **方向を示す語は自動的に無視されます** → `快速|Rapid||上り` でも「快速 Rapid」と表示
-  （PIDS において方向は意味を持ちません。どのホームかで既に決まっています）
-
-> 以前のバージョンには「名前と番号のどちらがより種別らしいか」を自動判定する
-> 処理がありましたが、削除しました。現在は路線番号が唯一の情報源なので、
-> 名前に関係ない語が含まれていても誤動作しません。
+| 種別 | English | バッジ色 | 推奨される路線番号 | マッチするキーワード | `order` |
+| --- | --- | --- | --- | --- | --- |
+| 快特 | Limited Express | `#166638` 深緑 | `快特\|Limited Express` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
+| 通特 | Com-Ltd. Express | `#E67E22` 橙 | `通特\|Com-Ltd. Express` | `通勤特急` `通勤特別急行` `Commuter Limited Express` `Com. Ltd. Exp.` | 11 |
+| 特急 | Limited Express | `#D32F2F` 赤 | `特急\|Limited Express` | `特急` `特別急行` `Limited Express` `Ltd. Exp.` | 10 |
+| 快急 | Rapid Express | `#E67E22` 橙 | `快急\|Rapid Express` | `快速急行` `快急` `Rapid Express` `Rapid Exp.` | 9 |
+| 通急 | Com. Express | `#166638` 深緑 | `通急\|Com. Express` | `通勤急行` `通急` `Commuter Express` `Com. Exp.` | 8 |
+| 急行 | Express | `#166638` 深緑 | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
+| 準急 | Semi Express | `#27AE60` 緑 | `準急\|Semi Express` | `準急` `准急` `Semi Express` | 6 |
+| 通特 | Com-Spec.Rapid | `#453EA5` 紫 | `通特\|Com-Spec.Rapid` | `通勤特別快速` `Commuter Special Rapid` `Com.Spec. Rapid` | 5 |
+| 特快 | Special Rapid | `#453EA5` 紫 | `特快\|Special Rapid` | `特別快速` `特快` `Special Rapid` `Spec. Rapid` | 4 |
+| 通快 | Com. Rapid | `#215DB3` 青 | `通快\|Com. Rapid` | `通勤快速` `通快` `Commuter Rapid` `Com. Rapid` | 3 |
+| 快速 | Rapid | `#215DB3` 青 | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
+| 各停 | Local | `#3C3C3C` 灰 | `各停\|Local` | `各停` `各駅停車` `普通` `Local` | 1 |
 
 ### 種別を追加する
 
@@ -204,11 +188,10 @@ MINUTES=5 TIME=ARR SECS=1 ANYCOLOR=0 CARS=1
 }
 ```
 
-既定の順序（**両版共通**、`order` 1–12）：
+既定の順序（`order` が小さいほど遅く、大きいほど速い）：
 
-各停 → 快速 → 通快 → 特快 → 通特快 → 準急 → 急行 → 通急 → 快急 → 特急 → 通特 → 快特
-
-> 1（各停）から 12（快特）へ、種別が速いほど `order` が大きくなります。
+- **テーブル A（HKL、7 種）**：各停 → 快速 → 通快 → 特快 → 準急 → 急行 → 特急
+- **テーブル B（JA、12 種）**：各停 → 快速 → 通快 → 特快 → 通特 → 準急 → 急行 → 通急 → 快急 → 特急 → 通特 → 快特
 
 > **既存の種別の間に新しい種別を挿入する場合**は、
 > それ以降のすべての `order` を振り直して、連番と重複のない状態を保ってください。

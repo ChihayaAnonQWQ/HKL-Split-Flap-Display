@@ -114,6 +114,7 @@ Write parameters into the PIDS block's **Custom Message**:
 | `TIME=ARR` | Base the time on the **arrival** time; the column header switches to **到達 Arr. Time** | `TIME=ARR` |
 | `SECS=1` | Count **seconds** from 59 s down, formatted like the minutes (`59 秒 / sec`) instead of showing `0 分鐘`; 60 s still reads `1 分鐘` (off by default) | `SECS=1` |
 | `ANYCOLOR=0` | Require the route map's base route to **match the colour** (default `1` allows borrowing) | `ANYCOLOR=0` |
+| `SVC=JA` | Switch to the other service table: `HKL` (the original 7) / `JA` (SC3818's 12) | `HKL` on the Chinese build, `JA` on the Japanese one |
 | `CARS=1` | Show the car count (`4节` / `4両`). **Off by default on the Chinese build** — the original PIDS has no such block — and on by default on the Japanese one | `CARS=1` |
 
 Separate several parameters with spaces or commas:
@@ -132,62 +133,43 @@ Leave it empty to use the defaults at the top of the script
 
 ## Route number / service type reference
 
-The badge text and colour come from the `SERVICE_OVERRIDE` table at the top of
-`assets/jsblock/scripts/next_train_cn.js` (or `next_train_ja.js`).
+The scripts ship **two** service tables, switched with the `SVC` parameter in the PIDS custom message:
 
-### Chinese build — 12 service types
+| Build | Default table |
+| --- | --- |
+| Chinese | `HKL` (the original 7) |
+| Japanese | `JA` (SC3818's 12) |
 
-| Type | 中文 | English | Badge colour | Suggested route number | Matched keywords | `order` |
-| --- | --- | --- | --- | --- | --- | --- |
-| 快特 | 快特 | Rapid Ltd. Exp. | `#166638` dark green | `快特\|Rapid Ltd. Exp.` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
-| 通特 | 通特 | Com. Ltd. Exp. | `#E67E22` orange | `通特\|Com. Ltd. Exp.` | `通勤特急` `通勤特別急行` `通勤特别急行` `Commuter Limited Express` … | 11 |
-| 特急 | 特急 | Limited Express | `#D32F2F` red | `特急\|Limited Express` | `特急` `特別急行` `特别急行` `Limited Express` … | 10 |
-| 快急 | 快急 | Rapid Express | `#E67E22` orange | `快急\|Rapid Express` | `快急` `快速急行` `Rapid Express` `Rapid Exp.` | 9 |
-| 通急 | 通急 | Com. Express | `#166638` dark green | `通急\|Com. Express` | `通急` `通勤急行` `Commuter Express` `Com. Exp.` | 8 |
-| 急行 | 急行 | Express | `#166638` dark green | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
-| 準急 | 準急 | Semi Express | `#27AE60` green | `準急\|Semi Express` | `準急` `准急` `Semi Exp.` `Semi-Exp.` … | 6 |
-| 通特 | 通特 | Com. Spec. Rapid | `#453EA5` purple | `通特\|Com. Spec. Rapid` | `通特快` `通勤特別快速` `通勤特别快速` `Commuter Special Rapid` … | 5 |
-| 特快 | 特快 | Special Rapid | `#453EA5` purple | `特快\|Special Rapid` | `特快` `特別快速` `特别快速` `Special Rapid` … | 4 |
-| 通快 | 通快 | Com. Rapid | `#215DB3` blue | `通快\|Com. Rapid` | `通快` `通勤快速` `Commuter Rapid` `Com.Rapid` … | 3 |
-| 快速 | 快速 | Rapid | `#215DB3` blue | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
-| 各停 | 各停 | Local | `#3C3C3C` grey | `各停\|Local` | `各停` `各站停车` `各站停車` `各站` … | 1 |
+Write `SVC=HKL` or `SVC=JA` to use the other one; leaving it out keeps the default above.
 
-### Japanese build — 12 service types
+### Table A: HKL — the original 7
 
-| Type | 日本語 | English | Badge colour | Suggested route number | Matched keywords | `order` |
-| --- | --- | --- | --- | --- | --- | --- |
-| 快特 | 快特 | Limited Express | `#166638` dark green | `快特\|Limited Express` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
-| 通特 | 通特 | Com-Ltd. Express | `#E67E22` orange | `通特\|Com-Ltd. Express` | `通勤特急` `通勤特別急行` `Commuter Limited Express` `Com. Ltd. Exp.` | 11 |
-| 特急 | 特急 | Limited Express | `#D32F2F` red | `特急\|Limited Express` | `特急` `特別急行` `Limited Express` `Ltd. Exp.` | 10 |
-| 快急 | 快急 | Rapid Express | `#E67E22` orange | `快急\|Rapid Express` | `快速急行` `快急` `Rapid Express` `Rapid Exp.` | 9 |
-| 通急 | 通急 | Com. Express | `#166638` dark green | `通急\|Com. Express` | `通勤急行` `通急` `Commuter Express` `Com. Exp.` | 8 |
-| 急行 | 急行 | Express | `#166638` dark green | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
-| 準急 | 準急 | Semi Express | `#27AE60` green | `準急\|Semi Express` | `準急` `准急` `Semi Express` | 6 |
-| 通特 | 通特 | Com-Spec.Rapid | `#453EA5` purple | `通特\|Com-Spec.Rapid` | `通勤特別快速` `Commuter Special Rapid` `Com.Spec. Rapid` | 5 |
-| 特快 | 特快 | Special Rapid | `#453EA5` purple | `特快\|Special Rapid` | `特別快速` `特快` `Special Rapid` `Spec. Rapid` | 4 |
-| 通快 | 通快 | Com. Rapid | `#215DB3` blue | `通快\|Com. Rapid` | `通勤快速` `通快` `Commuter Rapid` `Com. Rapid` | 3 |
-| 快速 | 快速 | Rapid | `#215DB3` blue | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
-| 各停 | 各停 | Local | `#3C3C3C` grey | `各停\|Local` | `各停` `各駅停車` `普通` `Local` | 1 |
+| Type | English | Badge colour | Suggested route number | Matched keywords | `order` |
+| --- | --- | --- | --- | --- | --- |
+| 特急 | Limited Express | `#D32F2F` red | `特急\|Limited Express` | `特急` `特別急行` `特别急行` `Ltd. Exp.` … | 7 |
+| 急行 | Express | `#E67E22` orange | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 6 |
+| 準急 | Semi Express | `#27AE60` green | `準急\|Semi Express` | `準急` `准急` `Semi Exp.` `Semi-Exp.` … | 5 |
+| 特快 | Spec. Rapid | `#453EA5` purple | `特快\|Spec. Rapid` | `特快` `Special Rapid` `Spec. Rapid` `Spec.Rapid` | 4 |
+| 通快 | Com. Rapid | `#0E9E9E` teal | `通快\|Com. Rapid` | `通快` `Com.Rapid` `Com Rapid` `Commuter Rapid` | 3 |
+| 快速 | Rapid | `#215DB3` blue | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
+| 各停 | Local | `#3C3C3C` grey | `各停\|Local` | `各停` `各站停车` `各站停車` `各站` … | 1 |
 
-Each entry also matches the Japanese spellings (`快速特急`, `通勤特急`, `特別急行`,
-`特別快速`, `通勤快速`, `各駅停車`, …) — see the script for the full keyword lists.
+### Table B: JA — SC3818's 12
 
-### Put it in the route **number**
-
-**The service type is read from MTR's "route number" only**, so the values above go in
-the **Route Number** field. Whatever the route **name** says is irrelevant
-(`test`, empty, anything).
-
-- If the route number is **empty**, the script falls back to the route name so the
-  badge never goes blank
-- A `||` note works inside the number too → `花越线|Hana-Koshi Line||特快|Spec. Rapid`
-- **Direction words are ignored automatically** → `快速|Rapid||上行` still shows
-  "快速 Rapid" (direction is meaningless on a PIDS: which platform you are on
-  already determines it)
-
-> Earlier versions tried to auto-detect whether the name or the number "looked more
-> like a service type". That is gone — the route number is now the single source, so
-> the behaviour is predictable and can't be thrown off by an unrelated word in the name.
+| Type | English | Badge colour | Suggested route number | Matched keywords | `order` |
+| --- | --- | --- | --- | --- | --- |
+| 快特 | Limited Express | `#166638` dark green | `快特\|Limited Express` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
+| 通特 | Com-Ltd. Express | `#E67E22` orange | `通特\|Com-Ltd. Express` | `通勤特急` `通勤特別急行` `Commuter Limited Express` `Com. Ltd. Exp.` | 11 |
+| 特急 | Limited Express | `#D32F2F` red | `特急\|Limited Express` | `特急` `特別急行` `Limited Express` `Ltd. Exp.` | 10 |
+| 快急 | Rapid Express | `#E67E22` orange | `快急\|Rapid Express` | `快速急行` `快急` `Rapid Express` `Rapid Exp.` | 9 |
+| 通急 | Com. Express | `#166638` dark green | `通急\|Com. Express` | `通勤急行` `通急` `Commuter Express` `Com. Exp.` | 8 |
+| 急行 | Express | `#166638` dark green | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
+| 準急 | Semi Express | `#27AE60` green | `準急\|Semi Express` | `準急` `准急` `Semi Express` | 6 |
+| 通特 | Com-Spec.Rapid | `#453EA5` purple | `通特\|Com-Spec.Rapid` | `通勤特別快速` `Commuter Special Rapid` `Com.Spec. Rapid` | 5 |
+| 特快 | Special Rapid | `#453EA5` purple | `特快\|Special Rapid` | `特別快速` `特快` `Special Rapid` `Spec. Rapid` | 4 |
+| 通快 | Com. Rapid | `#215DB3` blue | `通快\|Com. Rapid` | `通勤快速` `通快` `Commuter Rapid` `Com. Rapid` | 3 |
+| 快速 | Rapid | `#215DB3` blue | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
+| 各停 | Local | `#3C3C3C` grey | `各停\|Local` | `各停` `各駅停車` `普通` `Local` | 1 |
 
 ### Add a service type to the flap
 
@@ -204,12 +186,10 @@ Add an entry to `const SERVICE_OVERRIDE = []` using this shape:
 }
 ```
 
-Default sequence (**identical in both builds**, `order` 1–12):
+Default sequence (lower `order` = slower, higher = faster):
 
-各停 → 快速 → 通快 → 特快 → 通特快 → 準急 → 急行 → 通急 → 快急 → 特急 → 通特 → 快特
-
-> From 1 (各停 Local) up to 12 (快特 Rapid Ltd. Exp.) — the faster the service,
-> the higher the `order`.
+- **Table A (HKL, 7 types)**: 各停 → 快速 → 通快 → 特快 → 準急 → 急行 → 特急
+- **Table B (JA, 12 types)**: 各停 → 快速 → 通快 → 特快 → 通特 → 準急 → 急行 → 通急 → 快急 → 特急 → 通特 → 快特
 
 > **If you insert a new type between existing ones**, renumber the `order` values of
 > everything after it so they stay sequential and unique.

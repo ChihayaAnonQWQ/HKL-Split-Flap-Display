@@ -106,6 +106,7 @@ MTR 与 Joban Client Mod 均为其各自作者的作品，本项目与它们没�
 | `TIME=ARR` | 时间基准用**到达时间**，栏目标题会变成 **到達 Arr. Time** | `TIME=ARR` |
 | `SECS=1` | 剩余 **59 秒及以下**时读秒，格式与分钟一致（`59 秒 / sec`），不再显示 `0 分鐘`；60 秒仍显示 `1 分鐘`（默认关闭）| `SECS=1` |
 | `ANYCOLOR=0` | 底图**只认同色**，不跨色借用（默认 `1` 允许借用） | `ANYCOLOR=0` |
+| `SVC=JA` | 换用另一套车种表：`HKL`（原本 7 种）/ `JA`（SC3818 12 种）| 中文版 `HKL`、日文版 `JA` |
 | `CARS=1` | 显示车厢数（`4节` / `4両`）。**中文版默认关闭**（原版 PIDS 没有这一块），日文版默认开启 | `CARS=1` |
 
 多个参数用空格或逗号分隔：
@@ -123,58 +124,43 @@ MINUTES=5 TIME=ARR SECS=1 ANYCOLOR=0 CARS=1
 
 ## 线路号 / 车种对照
 
-徽章的文字和颜色来自脚本顶部的 `SERVICE_OVERRIDE` 表
-（`assets/jsblock/scripts/next_train_cn.js` 或 `next_train_ja.js`）。
+脚本里带**两套**车种表，用 `SVC` 参数在 PIDS 的**自定信息**里切换：
 
-### 中文版 —— 12 种车种
+| 版本 | 默认表 |
+| --- | --- |
+| 中文版 | `HKL`（原本的 7 种）|
+| 日文版 | `JA`（SC3818 的 12 种）|
 
-| 车种 | 中文 | English | 徽章颜色 | 建议线路号写法 | 匹配关键字 | `order` |
-| --- | --- | --- | --- | --- | --- | --- |
-| 快特 | 快特 | Rapid Ltd. Exp. | `#166638` 深绿 | `快特\|Rapid Ltd. Exp.` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
-| 通特 | 通特 | Com. Ltd. Exp. | `#E67E22` 橙 | `通特\|Com. Ltd. Exp.` | `通勤特急` `通勤特別急行` `通勤特别急行` `Commuter Limited Express` … | 11 |
-| 特急 | 特急 | Limited Express | `#D32F2F` 红 | `特急\|Limited Express` | `特急` `特別急行` `特别急行` `Limited Express` … | 10 |
-| 快急 | 快急 | Rapid Express | `#E67E22` 橙 | `快急\|Rapid Express` | `快急` `快速急行` `Rapid Express` `Rapid Exp.` | 9 |
-| 通急 | 通急 | Com. Express | `#166638` 深绿 | `通急\|Com. Express` | `通急` `通勤急行` `Commuter Express` `Com. Exp.` | 8 |
-| 急行 | 急行 | Express | `#166638` 深绿 | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
-| 準急 | 準急 | Semi Express | `#27AE60` 绿 | `準急\|Semi Express` | `準急` `准急` `Semi Exp.` `Semi-Exp.` … | 6 |
-| 通特 | 通特 | Com. Spec. Rapid | `#453EA5` 紫 | `通特\|Com. Spec. Rapid` | `通特快` `通勤特別快速` `通勤特别快速` `Commuter Special Rapid` … | 5 |
-| 特快 | 特快 | Special Rapid | `#453EA5` 紫 | `特快\|Special Rapid` | `特快` `特別快速` `特别快速` `Special Rapid` … | 4 |
-| 通快 | 通快 | Com. Rapid | `#215DB3` 蓝 | `通快\|Com. Rapid` | `通快` `通勤快速` `Commuter Rapid` `Com.Rapid` … | 3 |
-| 快速 | 快速 | Rapid | `#215DB3` 蓝 | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
-| 各停 | 各停 | Local | `#3C3C3C` 灰 | `各停\|Local` | `各停` `各站停车` `各站停車` `各站` … | 1 |
+写 `SVC=HKL` 或 `SVC=JA` 就能换成另一套，不填则用上表的默认值。
 
-### 日文版 —— 12 种车种
+### 表 A：HKL —— 原本的 7 种
 
-| 车种 | 日本語 | English | 徽章颜色 | 建议线路号写法 | 匹配关键字 | `order` |
-| --- | --- | --- | --- | --- | --- | --- |
-| 快特 | 快特 | Limited Express | `#166638` 深绿 | `快特\|Limited Express` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
-| 通特 | 通特 | Com-Ltd. Express | `#E67E22` 橙 | `通特\|Com-Ltd. Express` | `通勤特急` `通勤特別急行` `Commuter Limited Express` `Com. Ltd. Exp.` | 11 |
-| 特急 | 特急 | Limited Express | `#D32F2F` 红 | `特急\|Limited Express` | `特急` `特別急行` `Limited Express` `Ltd. Exp.` | 10 |
-| 快急 | 快急 | Rapid Express | `#E67E22` 橙 | `快急\|Rapid Express` | `快速急行` `快急` `Rapid Express` `Rapid Exp.` | 9 |
-| 通急 | 通急 | Com. Express | `#166638` 深绿 | `通急\|Com. Express` | `通勤急行` `通急` `Commuter Express` `Com. Exp.` | 8 |
-| 急行 | 急行 | Express | `#166638` 深绿 | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
-| 準急 | 準急 | Semi Express | `#27AE60` 绿 | `準急\|Semi Express` | `準急` `准急` `Semi Express` | 6 |
-| 通特 | 通特 | Com-Spec.Rapid | `#453EA5` 紫 | `通特\|Com-Spec.Rapid` | `通勤特別快速` `Commuter Special Rapid` `Com.Spec. Rapid` | 5 |
-| 特快 | 特快 | Special Rapid | `#453EA5` 紫 | `特快\|Special Rapid` | `特別快速` `特快` `Special Rapid` `Spec. Rapid` | 4 |
-| 通快 | 通快 | Com. Rapid | `#215DB3` 蓝 | `通快\|Com. Rapid` | `通勤快速` `通快` `Commuter Rapid` `Com. Rapid` | 3 |
-| 快速 | 快速 | Rapid | `#215DB3` 蓝 | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
-| 各停 | 各停 | Local | `#3C3C3C` 灰 | `各停\|Local` | `各停` `各駅停車` `普通` `Local` | 1 |
+| 车种 | English | 徽章颜色 | 建议线路号写法 | 匹配关键字 | `order` |
+| --- | --- | --- | --- | --- | --- |
+| 特急 | Limited Express | `#D32F2F` 红 | `特急\|Limited Express` | `特急` `特別急行` `特别急行` `Ltd. Exp.` … | 7 |
+| 急行 | Express | `#E67E22` 橙 | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 6 |
+| 準急 | Semi Express | `#27AE60` 绿 | `準急\|Semi Express` | `準急` `准急` `Semi Exp.` `Semi-Exp.` … | 5 |
+| 特快 | Spec. Rapid | `#453EA5` 紫 | `特快\|Spec. Rapid` | `特快` `Special Rapid` `Spec. Rapid` `Spec.Rapid` | 4 |
+| 通快 | Com. Rapid | `#0E9E9E` 蓝绿 | `通快\|Com. Rapid` | `通快` `Com.Rapid` `Com Rapid` `Commuter Rapid` | 3 |
+| 快速 | Rapid | `#215DB3` 蓝 | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
+| 各停 | Local | `#3C3C3C` 灰 | `各停\|Local` | `各停` `各站停车` `各站停車` `各站` … | 1 |
 
-每一项也认日文写法（`快速特急`、`通勤特急`、`特別急行`、`特別快速`、`通勤快速`、
-`各駅停車` …）——完整关键字表见脚本。
+### 表 B：JA —— SC3818 的 12 种
 
-### 填在【线路号】里
-
-**车种只从 MTR 的「线路号」读**，所以上表的写法要填在**线路号**那一栏。
-路线的**名称**填什么都不影响（填 `test`、留空都行）。
-
-- **线路号没填时**才退回路线名称，避免徽章一片空白
-- 线路号里可以用 `||` 备注 → `花越线|Hana-Koshi Line||特快|Spec. Rapid`
-- **上下行方向词会被自动忽略** → `快速|Rapid||上行` 仍然显示「快速 Rapid」
-  （方向对 PIDS 没意义，哪个站台只来哪个方向的车是固定的）
-
-> 早期版本会「自动判断名称和线路号哪个更像车种」，这套逻辑已删除 ——
-> 唯一来源就是线路号，行为可预测，不会因为名称里恰好带了某个词就串味。
+| 车种 | English | 徽章颜色 | 建议线路号写法 | 匹配关键字 | `order` |
+| --- | --- | --- | --- | --- | --- |
+| 快特 | Limited Express | `#166638` 深绿 | `快特\|Limited Express` | `快特` `快速特急` `Rapid Limited Express` `Rapid Ltd. Exp.` | 12 |
+| 通特 | Com-Ltd. Express | `#E67E22` 橙 | `通特\|Com-Ltd. Express` | `通勤特急` `通勤特別急行` `Commuter Limited Express` `Com. Ltd. Exp.` | 11 |
+| 特急 | Limited Express | `#D32F2F` 红 | `特急\|Limited Express` | `特急` `特別急行` `Limited Express` `Ltd. Exp.` | 10 |
+| 快急 | Rapid Express | `#E67E22` 橙 | `快急\|Rapid Express` | `快速急行` `快急` `Rapid Express` `Rapid Exp.` | 9 |
+| 通急 | Com. Express | `#166638` 深绿 | `通急\|Com. Express` | `通勤急行` `通急` `Commuter Express` `Com. Exp.` | 8 |
+| 急行 | Express | `#166638` 深绿 | `急行\|Express` | `急行` `Ex.press` `Express` `Exp.` | 7 |
+| 準急 | Semi Express | `#27AE60` 绿 | `準急\|Semi Express` | `準急` `准急` `Semi Express` | 6 |
+| 通特 | Com-Spec.Rapid | `#453EA5` 紫 | `通特\|Com-Spec.Rapid` | `通勤特別快速` `Commuter Special Rapid` `Com.Spec. Rapid` | 5 |
+| 特快 | Special Rapid | `#453EA5` 紫 | `特快\|Special Rapid` | `特別快速` `特快` `Special Rapid` `Spec. Rapid` | 4 |
+| 通快 | Com. Rapid | `#215DB3` 蓝 | `通快\|Com. Rapid` | `通勤快速` `通快` `Commuter Rapid` `Com. Rapid` | 3 |
+| 快速 | Rapid | `#215DB3` 蓝 | `快速\|Rapid` | `快速` `Rapid Service` `Rapid` | 2 |
+| 各停 | Local | `#3C3C3C` 灰 | `各停\|Local` | `各停` `各駅停車` `普通` `Local` | 1 |
 
 ### 往翻牌里加车种
 
@@ -191,11 +177,10 @@ MINUTES=5 TIME=ARR SECS=1 ANYCOLOR=0 CARS=1
 }
 ```
 
-默认顺序（**两版相同**，`order` 1–12）：
+默认顺序（`order` 越小越慢，越大越快）：
 
-各停 → 快速 → 通快 → 特快 → 通特快 → 準急 → 急行 → 通急 → 快急 → 特急 → 通特 → 快特
-
-> 从 1（各停）到 12（快特），等级越高 `order` 越大。
+- **表 A（HKL，7 种）**：各停 → 快速 → 通快 → 特快 → 準急 → 急行 → 特急
+- **表 B（JA，12 种）**：各停 → 快速 → 通快 → 特快 → 通特 → 準急 → 急行 → 通急 → 快急 → 特急 → 通特 → 快特
 
 > **如果在中间插入新车种**，记得把它后面所有条目的 `order` 重新编号，
 > 保持连续且不重复。
