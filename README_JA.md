@@ -264,7 +264,8 @@ MTR には**「各停 / 急行」という概念がありません**。
 | `TIME_SOURCE` | 出発時刻か到着時刻か | `"departure"` |
 | `TIME_SECONDS_BELOW_MINUTE` | 1 分未満で秒表示するか | `false` |
 | `SEAM_*` | フラップの継ぎ目 | 有効 |
-| `FLIP_*` | フラップアニメーション | `420` ミリ秒 |
+| `FLIP_*` | フラップアニメーションの長さ | `280` ミリ秒 |
+| `FLIP_ROWS_SYNC` | **全行を同時に**フラップ。`false` にすると1行ずつ500ミリ秒間隔 | `true` |
 | `FLIP_SOUND` | フラップ音のアセット | `minecraft:njr.split_flap` |
 | `TERMINAL_LED_*` | 終点の呼吸ライト | 有効 |
 | `STOP_BLINK_*` | 停車駅の点滅 | 無効 |

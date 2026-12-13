@@ -246,7 +246,8 @@ MTR **没有「快车 / 各停」的概念**。快车就是**另一条站台列�
 | `TIME_SOURCE` | 时间基准用开出还是到达 | `"departure"` |
 | `TIME_SECONDS_BELOW_MINUTE` | 不足 1 分钟是否读秒 | `false` |
 | `SEAM_*` | 翻牌接缝 | 启用 |
-| `FLIP_*` | 翻牌动画 | `420` 毫秒 |
+| `FLIP_*` | 翻牌动画时长 | `280` 毫秒 |
+| `FLIP_ROWS_SYNC` | 多行**同时**翻牌；设为 `false` 则按行轮流翻，每行隔 500 毫秒 | `true` |
 | `FLIP_SOUND` | 翻牌音效资源 | `minecraft:njr.split_flap` |
 | `TERMINAL_LED_*` | 终点站呼吸灯 | 启用 |
 | `STOP_BLINK_*` | 停靠站闪烁 | 关闭 |

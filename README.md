@@ -265,7 +265,8 @@ Every tunable lives at the top of the script:
 | `TIME_SOURCE` | Base time on departure or arrival | `"departure"` |
 | `TIME_SECONDS_BELOW_MINUTE` | Count seconds under one minute | `false` |
 | `SEAM_*` | Split-flap seams | enabled |
-| `FLIP_*` | Flip animation | `420` ms |
+| `FLIP_*` | Flip animation duration | `280` ms |
+| `FLIP_ROWS_SYNC` | Flip **all rows at once**; `false` flips them one row at a time, 500 ms apart | `true` |
 | `FLIP_SOUND` | Flip sound asset | `minecraft:njr.split_flap` |
 | `TERMINAL_LED_*` | Terminus breathing light | enabled |
 | `STOP_BLINK_*` | Stopping-station blink | disabled |

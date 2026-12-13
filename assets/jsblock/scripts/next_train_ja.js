@@ -83,6 +83,11 @@ const LINE_FALLBACK_ANY_COLOR = true;
 
 
 const FLIP_ENABLED = true;
+
+/* 多行同时翻牌。
+   true  -> 第一/二/三班在同一帧一起翻（默认）
+   false -> 按行轮流翻，上一行落定后等 500ms 再翻下一行 */
+const FLIP_ROWS_SYNC = true;
 const FLIP_DURATION = 280;               
 
 const FLIP_SOUND_ENABLED = true;
@@ -666,6 +671,8 @@ function isFlipRowActive(state, key) {
 
     if (!FLIP_ENABLED) return true;
 
+    if (FLIP_ROWS_SYNC) return true;
+
     var row = getFlipRowIndex(key);
     if (row < 0) return true;
 
@@ -707,6 +714,9 @@ function initFlipSequence(state) {
 //region updateFlipSequence
 function updateFlipSequence(state) {
     if (!FLIP_ENABLED) return;
+
+    /* 同步模式下不需要排队推进 */
+    if (FLIP_ROWS_SYNC) return;
 
     initFlipSequence(state);
 
